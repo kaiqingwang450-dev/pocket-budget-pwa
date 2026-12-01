@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="零花钱管家">
+<title>零花钱管家</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <div id="rem-banner"></div>
+  <main id="view-home" class="view active"></main>
+  <main id="view-calendar" class="view"></main>
+  <main id="view-add" class="view"></main>
+  <main id="view-stats" class="view"></main>
+  <main id="view-mine" class="view"></main>
+</div>
+<nav class="tabbar">
+  <button data-tab="home" class="on"><span class="ic">🏠</span>首页</button>
+  <button data-tab="calendar"><span class="ic">📅</span>日历</button>
+  <button data-tab="add" class="add-tab"><span class="ic">＋</span>记账</button>
+  <button data-tab="stats"><span class="ic">📊</span>统计</button>
+  <button data-tab="mine"><span class="ic">👤</span>我的</button>
+</nav>
+<div id="sheet-mask">
+  <div class="sheet">
+    <header><b id="sheet-title"></b><button data-act="close-sheet" aria-label="关闭">✕</button></header>
+    <div id="sheet-body"></div>
+    <div id="sheet-foot"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<div id="lock-screen">
+  <div class="lock-box">
+    <h1>🔒 零花钱管家</h1>
+    <p class="muted">输入应用密码</p>
+    <input id="lock-input" type="password" inputmode="numeric" maxlength="12">
+    <button class="btn primary" id="lock-btn">解锁</button>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
