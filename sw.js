@@ -1,10 +1,10 @@
 // Build injects uncompressed lengths and digests into the release.
 const assets = {"ocr-worker.js":[10378403,"b1295c0204f4c154db1f7c1d22616b97559cb7d950873b96c514a990dba5717d","application/javascript"],"models/ch_PP-OCRv4_det_infer.onnx":[4745517,"30a86f5731181461d08021402766601e4302a9b9b9666be8aff402696339cdff","application/octet-stream"],"models/ch_PP-OCRv4_rec_infer.onnx":[10822323,"06b3e6af6c59a1ba5d53790ed8c2e4b2de389870b6cf5a97f349f3412cb269c0","application/octet-stream"],"models/ppocr_keys_v1.txt":[26249,"28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7","application/octet-stream"],"ort/ort-wasm-simd-threaded.mjs":[24738,"30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3","application/javascript"],"ort/ort-wasm-simd-threaded.wasm":[14848852,"4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d","application/wasm"]};
-const version='1.1.3';
-const shell = 'pocket-shell-r2-fd3ddc7e63b56000';
+const version='1.2.0';
+const shell = 'pocket-shell-r2-98aa6e4b3ecb3fd2';
 const ocr = 'pocket-ocr-63bac2abae6143e2';
 const base = self.registration.scope;
-const core = {"index.html":"e5ced37c3b1f16d08e5117cad995d30572c796f17a412013d05f2b853528d79f","style.css":"989f7b178f2d49be4d68adf6f3b5b33b18269fd3a3637c8da65cd56513d1ce20","app.e10627145398d544.js":"e10627145398d544f316ee05cadba6dca46968c921357d8ea4707f9810d87348","manifest.webmanifest":"b080333fb8ba4fd069d4f9838c745a26e2220f829271ae62a62cce7a38c2d2d0","icon.svg":"95fd8b3c4f568a6dbf040dc12118801adff20d923c3d876b3bd96797d6433475","icon-192.png":"de26d41543c75f4fd6b235a501a253676f0b3d41ad4532b435fc78d08cba9840","icon-512.png":"a4539c402b1a2982f358f24d1947cfb2bdecde4fe4f034cc58064ff74a416561"};
+const core = {"index.html":"9e7670dabc41b9f7b4049cd454dcf434257f6b9f17a3da7b46a8d79be86fd599","style.css":"989f7b178f2d49be4d68adf6f3b5b33b18269fd3a3637c8da65cd56513d1ce20","app.819d0c9d8d590c20.js":"819d0c9d8d590c2004b9f96cc20afe8454a3a85cbfadf3d8340bac9fe4eb1d7e","manifest.webmanifest":"b080333fb8ba4fd069d4f9838c745a26e2220f829271ae62a62cce7a38c2d2d0","icon.svg":"95fd8b3c4f568a6dbf040dc12118801adff20d923c3d876b3bd96797d6433475","icon-192.png":"de26d41543c75f4fd6b235a501a253676f0b3d41ad4532b435fc78d08cba9840","icon-512.png":"a4539c402b1a2982f358f24d1947cfb2bdecde4fe4f034cc58064ff74a416561"};
 async function download(name) {
   const [size, digest, type] = assets[name];
   const url = new URL(name, base);
