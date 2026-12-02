@@ -1,7 +1,7 @@
 // Build injects uncompressed lengths and digests into the release.
-const assets = {"ocr-worker.js":[10378310,"6b730426d49c8426be7bcc168b33c82517536c181a5a1f41d5498ffbcfe117d4","application/javascript"],"models/ch_PP-OCRv4_det_infer.onnx":[4745517,"30a86f5731181461d08021402766601e4302a9b9b9666be8aff402696339cdff","application/octet-stream"],"models/ch_PP-OCRv4_rec_infer.onnx":[10822323,"06b3e6af6c59a1ba5d53790ed8c2e4b2de389870b6cf5a97f349f3412cb269c0","application/octet-stream"],"models/ppocr_keys_v1.txt":[26249,"28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7","application/octet-stream"],"ort/ort-wasm-simd-threaded.mjs":[24738,"30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3","application/javascript"],"ort/ort-wasm-simd-threaded.wasm":[14848852,"4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d","application/wasm"]};
-const shell = 'pocket-shell-cda0c84e0d7c5835';
-const ocr = 'pocket-ocr-cd80fa8c8cac3775';
+const assets = {"ocr-worker.js":[10378403,"b1295c0204f4c154db1f7c1d22616b97559cb7d950873b96c514a990dba5717d","application/javascript"],"models/ch_PP-OCRv4_det_infer.onnx":[4745517,"30a86f5731181461d08021402766601e4302a9b9b9666be8aff402696339cdff","application/octet-stream"],"models/ch_PP-OCRv4_rec_infer.onnx":[10822323,"06b3e6af6c59a1ba5d53790ed8c2e4b2de389870b6cf5a97f349f3412cb269c0","application/octet-stream"],"models/ppocr_keys_v1.txt":[26249,"28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7","application/octet-stream"],"ort/ort-wasm-simd-threaded.mjs":[24738,"30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3","application/javascript"],"ort/ort-wasm-simd-threaded.wasm":[14848852,"4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d","application/wasm"]};
+const shell = 'pocket-shell-6d60890214db9788';
+const ocr = 'pocket-ocr-63bac2abae6143e2';
 const base = self.registration.scope;
 const core = ['index.html','style.css','app.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 async function download(name) {
