@@ -1,9 +1,10 @@
 // Build injects uncompressed lengths and digests into the release.
 const assets = {"ocr-worker.js":[10378403,"b1295c0204f4c154db1f7c1d22616b97559cb7d950873b96c514a990dba5717d","application/javascript"],"models/ch_PP-OCRv4_det_infer.onnx":[4745517,"30a86f5731181461d08021402766601e4302a9b9b9666be8aff402696339cdff","application/octet-stream"],"models/ch_PP-OCRv4_rec_infer.onnx":[10822323,"06b3e6af6c59a1ba5d53790ed8c2e4b2de389870b6cf5a97f349f3412cb269c0","application/octet-stream"],"models/ppocr_keys_v1.txt":[26249,"28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7","application/octet-stream"],"ort/ort-wasm-simd-threaded.mjs":[24738,"30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3","application/javascript"],"ort/ort-wasm-simd-threaded.wasm":[14848852,"4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d","application/wasm"]};
-const shell = 'pocket-shell-6d60890214db9788';
+const version='1.1.0';
+const shell = 'pocket-shell-r2-6274b73035bf3a2e';
 const ocr = 'pocket-ocr-63bac2abae6143e2';
 const base = self.registration.scope;
-const core = ['index.html','style.css','app.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+const core = {"index.html":"b80b8d4d3e91afd56a07dcbcd912f7a875b694e796afe298ffd9badbdd0692f6","style.css":"989f7b178f2d49be4d68adf6f3b5b33b18269fd3a3637c8da65cd56513d1ce20","app.5c728c4257364231.js":"5c728c4257364231e8126d66a289289cd26d8a38acb4a8566014f3a1483a4482","manifest.webmanifest":"b080333fb8ba4fd069d4f9838c745a26e2220f829271ae62a62cce7a38c2d2d0","icon.svg":"95fd8b3c4f568a6dbf040dc12118801adff20d923c3d876b3bd96797d6433475","icon-192.png":"de26d41543c75f4fd6b235a501a253676f0b3d41ad4532b435fc78d08cba9840","icon-512.png":"a4539c402b1a2982f358f24d1947cfb2bdecde4fe4f034cc58064ff74a416561"};
 async function download(name) {
   const [size, digest, type] = assets[name];
   const url = new URL(name, base);
@@ -59,9 +60,18 @@ async function resource(name) {
   return response;
 }
 self.addEventListener('install', e=>e.waitUntil((async()=>{
+  const old=await caches.keys();
   const cache=await caches.open(shell);
-  await cache.addAll(core.map(n=>new Request(new URL(n,base),{cache:'reload'})));
-  await self.skipWaiting();
+  for(const [name,expected] of Object.entries(core)){
+    const url=new URL(name,base);
+    const response=await fetch(url.href+'?build='+expected,{cache:'no-store',signal:AbortSignal.timeout(60000)});
+    if(!response.ok)throw Error('应用资源下载失败');
+    const digest=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
+    if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==expected)throw Error('应用资源不完整');
+    await cache.put(url,response);
+  }
+  // The previous generation has no update UI. Claim it once without reloading its page.
+  if(!self.registration.active || !old.some(k=>k.startsWith('pocket-shell-r2-') && k!==shell))await self.skipWaiting();
 })()));
 self.addEventListener('activate', e=>e.waitUntil((async()=>{
   for(const k of await caches.keys()) if (/^pb-v[123]$/.test(k) || ((k.startsWith('pocket-shell-') || k.startsWith('pocket-ocr-')) && k!==shell && k!==ocr)) await caches.delete(k);
@@ -71,9 +81,11 @@ self.addEventListener('fetch', e=>{
   if(e.request.method!=='GET' || !e.request.url.startsWith(base)) return;
   const name=new URL(e.request.url).pathname.slice(new URL(base).pathname.length);
   if(Object.hasOwn(assets,name)) e.respondWith(resource(name));
-  else if(core.includes(name) || name==='') e.respondWith(caches.open(shell).then(async c=>(await c.match(new URL(name||'index.html',base))) || fetch(e.request)));
+  else if(Object.hasOwn(core,name) || name==='') e.respondWith(caches.open(shell).then(async c=>(await c.match(new URL(name||'index.html',base))) || fetch(e.request)));
 });
 self.addEventListener('message',e=>{
+  if(e.data==='app-version'){e.ports[0]?.postMessage(version);return;}
+  if(e.data?.activate===version){e.waitUntil(self.skipWaiting());return;}
   if(e.data!=='repair-ocr') return;
   e.waitUntil((async()=>{
     try {
